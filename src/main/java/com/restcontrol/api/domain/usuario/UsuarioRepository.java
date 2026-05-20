@@ -11,7 +11,7 @@ import java.util.UUID;
 public interface UsuarioRepository extends JpaRepository<Usuario, UUID> {
     List<Usuario> findByName(String name);
 
-    Usuario findByEmail(String email);
+    Optional<Usuario> findByEmailIgnoreCase(String email);
 
     Usuario findByLogin(String login);
 

@@ -1,6 +1,6 @@
 package com.restcontrol.api.domain.usuario;
 
-import com.restcontrol.api.domain.tipoUsuario.TipoUsuario;
+import com.restcontrol.api.domain.usuario.tipoUsuario.TipoUsuario;
 import jakarta.persistence.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -38,9 +38,6 @@ public class Usuario implements UserDetails {
     @JoinColumn(name = "tipo_usuario_id", nullable = false)
     private TipoUsuario tipo;
 
-    private String token;
-    private LocalDateTime expiracaoToken;
-
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -55,10 +52,15 @@ public class Usuario implements UserDetails {
         this.senha = senha;
         this.endereco = endereco;
         this.tipo = tipo;
-        this.token = token;
-        this.expiracaoToken = expiracaoToken;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
+    }
+
+    public Usuario(String nome, String email, String senha, TipoUsuario tipo) {
+        this.nome = nome;
+        this.email = email;
+        this.senha = senha;
+        this.tipo = tipo;
     }
 
     @PrePersist
@@ -126,22 +128,6 @@ public class Usuario implements UserDetails {
 
     public void setTipo(TipoUsuario tipo) {
         this.tipo = tipo;
-    }
-
-    public String getToken() {
-        return token;
-    }
-
-    public void setToken(String token) {
-        this.token = token;
-    }
-
-    public LocalDateTime getExpiracaoToken() {
-        return expiracaoToken;
-    }
-
-    public void setExpiracaoToken(LocalDateTime expiracaoToken) {
-        this.expiracaoToken = expiracaoToken;
     }
 
     public LocalDateTime getCreatedAt() {
