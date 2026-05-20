@@ -1,5 +1,6 @@
 package com.restcontrol.api.domain.usuario;
 
+import com.restcontrol.api.domain.tipoUsuario.TipoUsuario;
 import jakarta.persistence.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;

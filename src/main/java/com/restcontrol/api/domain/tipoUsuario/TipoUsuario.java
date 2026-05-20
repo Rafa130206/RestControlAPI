@@ -1,4 +1,4 @@
-package com.restcontrol.api.domain.usuario;
+package com.restcontrol.api.domain.tipoUsuario;
 
 import jakarta.persistence.*;
 
