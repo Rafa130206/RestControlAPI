@@ -7,7 +7,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
-import java.util.List;
+import java.util.Collections;
 import java.util.UUID;
 
 @Entity
@@ -33,7 +33,8 @@ public class Usuario implements UserDetails {
     @Column(length = 255, nullable = false)
     private String endereco;
 
-    @Column(nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "tipo_usuario_id", nullable = false)
     private TipoUsuario tipo;
 
     private String token;
@@ -67,11 +68,7 @@ public class Usuario implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        if (this.tipo == TipoUsuario.DONO_RESTAURANTE) {
-            return List.of(new SimpleGrantedAuthority("TIPO_DONO_RESTAURANTE"), new SimpleGrantedAuthority("TIPO_CLIENTE"));
-        } else {
-            return List.of(new SimpleGrantedAuthority("TIPO_CLIENTE"));
-        }
+        return Collections.singleton(new SimpleGrantedAuthority("ROLE_" + tipo.getNome()));
     }
 
     public UUID getId() {
@@ -165,5 +162,10 @@ public class Usuario implements UserDetails {
     @Override
     public String getUsername() {
         return login;
+    }
+
+    @Override
+    public String getPassword() {
+        return senha;
     }
 }
